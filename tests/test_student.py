@@ -23,8 +23,7 @@ class TestCreateStudent(unittest.TestCase):
 
     def test_invalid_email_is_rejected(self):
         with self.assertRaises(ValueError):
-            create_student("Ali Ben Salah", "invalid-email")        
-
+            create_student("Ali Ben Salah", "invalid-email")
 
     def test_phone_is_optional(self):
         student = create_student("Ali Ben Salah", "ali@example.com")
@@ -37,5 +36,7 @@ class TestCreateStudent(unittest.TestCase):
     def test_empty_phone_becomes_none(self):
         student = create_student("Ali Ben Salah", "ali@example.com", "   ")
         self.assertIsNone(student["phone"])
+
+
 if __name__ == "__main__":
     unittest.main()
