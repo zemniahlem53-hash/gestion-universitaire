@@ -13,6 +13,9 @@ def create_student(name, email, phone=None):
 
     normalized_phone = phone.strip() if phone and phone.strip() else None
 
+    if normalized_phone and not normalized_phone.lstrip("+").isdigit():
+        raise ValueError("Le numéro de téléphone est invalide.")
+
     return {
         "name": name.strip(),
         "email": normalized_email,

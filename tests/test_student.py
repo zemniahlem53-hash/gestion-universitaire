@@ -37,6 +37,14 @@ class TestCreateStudent(unittest.TestCase):
         student = create_student("Ali Ben Salah", "ali@example.com", "   ")
         self.assertIsNone(student["phone"])
 
+    def test_invalid_phone_is_rejected(self):
+        with self.assertRaises(ValueError):
+            create_student("Ali Ben Salah", "ali@example.com", "abc123")
+
+    def test_international_phone_is_accepted(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", "+21622123456")
+        self.assertEqual(student["phone"], "+21622123456")
+
 
 if __name__ == "__main__":
     unittest.main()
