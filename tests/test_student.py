@@ -17,6 +17,14 @@ class TestCreateStudent(unittest.TestCase):
         with self.assertRaises(ValueError):
             create_student("Ali Ben Salah", "")
 
+    def test_email_is_normalized(self):
+        student = create_student("Ali Ben Salah", "  ALI@EXAMPLE.COM  ")
+        self.assertEqual(student["email"], "ali@example.com")
+
+    def test_invalid_email_is_rejected(self):
+        with self.assertRaises(ValueError):
+            create_student("Ali Ben Salah", "invalid-email")        
+
 
 if __name__ == "__main__":
     unittest.main()
