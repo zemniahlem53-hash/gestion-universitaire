@@ -26,5 +26,16 @@ class TestCreateStudent(unittest.TestCase):
             create_student("Ali Ben Salah", "invalid-email")        
 
 
+    def test_phone_is_optional(self):
+        student = create_student("Ali Ben Salah", "ali@example.com")
+        self.assertIsNone(student["phone"])
+
+    def test_phone_is_stored_when_provided(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", " 22123456 ")
+        self.assertEqual(student["phone"], "22123456")
+
+    def test_empty_phone_becomes_none(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", "   ")
+        self.assertIsNone(student["phone"])
 if __name__ == "__main__":
     unittest.main()

@@ -1,4 +1,4 @@
-def create_student(name, email):
+def create_student(name, email, phone=None):
     """Crée un étudiant après validation et normalisation des champs."""
     if not name or not name.strip():
         raise ValueError("Le nom est obligatoire.")
@@ -11,7 +11,10 @@ def create_student(name, email):
     if "@" not in normalized_email:
         raise ValueError("L'adresse e-mail est invalide.")
 
+    normalized_phone = phone.strip() if phone and phone.strip() else None
+
     return {
         "name": name.strip(),
-        "email": normalized_email
+        "email": normalized_email,
+        "phone": normalized_phone
     }
