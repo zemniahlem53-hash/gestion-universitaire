@@ -23,7 +23,27 @@ class TestCreateStudent(unittest.TestCase):
 
     def test_invalid_email_is_rejected(self):
         with self.assertRaises(ValueError):
-            create_student("Ali Ben Salah", "invalid-email")        
+            create_student("Ali Ben Salah", "invalid-email")
+
+    def test_phone_is_optional(self):
+        student = create_student("Ali Ben Salah", "ali@example.com")
+        self.assertIsNone(student["phone"])
+
+    def test_phone_is_stored_when_provided(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", " 22123456 ")
+        self.assertEqual(student["phone"], "22123456")
+
+    def test_empty_phone_becomes_none(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", "   ")
+        self.assertIsNone(student["phone"])
+
+    def test_invalid_phone_is_rejected(self):
+        with self.assertRaises(ValueError):
+            create_student("Ali Ben Salah", "ali@example.com", "abc123")
+
+    def test_international_phone_is_accepted(self):
+        student = create_student("Ali Ben Salah", "ali@example.com", "+21622123456")
+        self.assertEqual(student["phone"], "+21622123456")
 
 
 if __name__ == "__main__":
