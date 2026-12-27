@@ -21,3 +21,12 @@ def create_student(name, email, phone=None):
         "email": normalized_email,
         "phone": normalized_phone
     }
+
+
+def search_student(students, keyword):
+    """Retourne les étudiants dont le nom contient le mot-clé (insensible à la casse)."""
+    normalized_keyword = keyword.strip().casefold()
+    return [
+        student for student in students
+        if normalized_keyword in student["name"].casefold()
+    ]
